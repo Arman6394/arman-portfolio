@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arman Ahmed Khan | AI &amp; Full-Stack Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of Arman Ahmed Khan — 4th-year B.Tech CSE (Artificial Intelligence) student at GL Bajaj Institute of Technology and Management, building AI/ML and full-stack software systems."
+  />
+
+  <!-- Open Graph preview when shared on LinkedIn, WhatsApp, or X -->
+  <meta property="og:title" content="Arman Ahmed Khan — AI &amp; Full-Stack Portfolio" />
+  <meta
+    property="og:description"
+    content="B.Tech CSE (AI) '27 • 8.6 CGPA • Oracle Certified Agentic AI • SAP Back-End Developer • Projects &amp; Contact"
+  />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#07090f" />
+
+  <!-- Minimal inline SVG favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2307090f'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='28' fill='url(%23g)'%3EAK%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="data.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Animated Neural Network Background -->
+  <canvas id="neural-bg" aria-hidden="true"></canvas>
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" id="nav-brand">&lt;Arman.ai /&gt;</a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Main Navigation">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#activity">Activity</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="cmd-trigger" class="cmd-btn" aria-label="Open quick command palette" title="Quick commands (Ctrl+K)">
+          <span>Quick Jump</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark/light theme" title="Toggle theme">
+          <span id="theme-icon">☀️</span>
+        </button>
+        <button id="menu-toggle" class="icon-btn mobile-only" aria-label="Toggle menu" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <span class="status-badge">
+            <span class="status-dot"></span>
+            <span id="hero-status"></span>
+          </span>
+
+          <h1 class="hero-title">
+            Hi, I'm <span class="gradient-text" id="hero-name"></span>
+          </h1>
+
+          <p class="hero-subtitle">
+            <span id="typed-role"></span><span class="cursor">|</span>
+          </p>
+
+          <p class="hero-tagline" id="hero-tagline"></p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">Explore Projects →</a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+            <button id="preview-resume-btn" type="button" class="btn btn-ghost">
+              Preview Resume ↗
+            </button>
+            <a id="resume-btn" class="btn btn-ghost" target="_blank" rel="noopener noreferrer" download>
+              Download PDF ↓
+            </a>
+          </div>
+
+          <div class="social-row" id="hero-socials"></div>
+        </div>
+
+        <!-- Floating Profile Visual Card (supports photo.jpg later, shows glowing monogram now) -->
+        <aside class="hero-visual reveal" aria-label="Profile highlights">
+          <div class="glass-card profile-card spotlight">
+            <div class="avatar-ring" id="avatar-container"></div>
+            <h2 class="profile-card-name" id="profile-card-name"></h2>
+            <p class="profile-card-sub" id="profile-card-sub"></p>
+
+            <div class="highlight-list" id="hero-highlights"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Quick Stats -->
+    <section class="stats-section">
+      <div class="container stats-grid reveal" id="stats-grid"></div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">01 / About</span>
+          <h2>Who I Am</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="glass-card about-text spotlight reveal" id="about-bio"></div>
+
+          <div class="glass-card terminal-card spotlight reveal">
+            <div class="terminal-header">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <span class="terminal-title">arman@ai-portfolio:~</span>
+            </div>
+            <div class="terminal-chips" aria-label="Quick terminal commands">
+              <button type="button" data-cmd="whoami">whoami</button>
+              <button type="button" data-cmd="skills">skills</button>
+              <button type="button" data-cmd="projects">projects</button>
+              <button type="button" data-cmd="certs">certs</button>
+              <button type="button" data-cmd="contact">contact</button>
+              <button type="button" data-cmd="clear">clear</button>
+            </div>
+            <div class="terminal-output" id="terminal-output" aria-live="polite"></div>
+            <form class="terminal-input-row" id="terminal-form" autocomplete="off">
+              <span class="prompt">$</span>
+              <input
+                type="text"
+                id="terminal-input"
+                placeholder="Type a command (help, whoami, skills...)"
+                aria-label="Terminal command input"
+              />
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Coursework -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">02 / Education</span>
+          <h2>Academic Background &amp; Coursework</h2>
+        </div>
+
+        <div id="education-list" class="edu-stack"></div>
+
+        <div class="glass-card coursework-card spotlight reveal">
+          <h3>Relevant Coursework</h3>
+          <div class="chip-grid" id="coursework-chips"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">03 / Tech Stack</span>
+          <h2>Skills &amp; Technologies</h2>
+        </div>
+
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-heading row-between reveal">
+          <div>
+            <span class="eyebrow">04 / Selected Work</span>
+            <h2>Featured AI &amp; Software Projects</h2>
+          </div>
+          <div class="filter-bar" id="project-filters" role="tablist" aria-label="Filter projects"></div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Live Coding Activity (GitHub & LeetCode) -->
+    <section id="activity" class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">05 / Live Activity</span>
+          <h2>GitHub &amp; LeetCode Snapshot</h2>
+        </div>
+
+        <div class="activity-grid">
+          <article class="glass-card activity-card spotlight reveal">
+            <div class="activity-head">
+              <div>
+                <span class="project-cat">GitHub • Live API</span>
+                <h3>@Arman6394</h3>
+              </div>
+              <a class="social-pill" id="gh-profile-link" target="_blank" rel="noopener noreferrer">Open GitHub ↗</a>
+            </div>
+
+            <div class="activity-stats" id="gh-stats">
+              <div class="mini-stat">
+                <div class="mini-stat-val" id="gh-repos">—</div>
+                <div class="mini-stat-lbl">Public Repos</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-val" id="gh-stars">—</div>
+                <div class="mini-stat-lbl">Total Stars</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-val" id="gh-followers">—</div>
+                <div class="mini-stat-lbl">Followers</div>
+              </div>
+            </div>
+
+            <div class="lang-section">
+              <div class="lang-title">Top Repository Languages</div>
+              <div class="lang-bar" id="gh-lang-bar" aria-label="Language distribution"></div>
+              <div class="lang-legend" id="gh-lang-legend">
+                <span class="term-res">Loading live repository data...</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card activity-card spotlight reveal">
+            <div class="activity-head">
+              <div>
+                <span class="project-cat">LeetCode • DSA</span>
+                <h3>@ArmanKhan111104</h3>
+              </div>
+              <a class="social-pill" id="lc-profile-link" target="_blank" rel="noopener noreferrer">Open LeetCode ↗</a>
+            </div>
+
+            <div id="lc-body" class="lc-body">
+              <p class="lc-desc">
+                Practicing Data Structures, Algorithms, and problem solving consistently on LeetCode.
+              </p>
+              <div class="activity-stats" id="lc-stats" hidden>
+                <div class="mini-stat">
+                  <div class="mini-stat-val" id="lc-total">—</div>
+                  <div class="mini-stat-lbl">Solved</div>
+                </div>
+                <div class="mini-stat">
+                  <div class="mini-stat-val lc-easy" id="lc-easy">—</div>
+                  <div class="mini-stat-lbl">Easy</div>
+                </div>
+                <div class="mini-stat">
+                  <div class="mini-stat-val lc-med" id="lc-med">—</div>
+                  <div class="mini-stat-lbl">Medium</div>
+                </div>
+                <div class="mini-stat">
+                  <div class="mini-stat-val lc-hard" id="lc-hard">—</div>
+                  <div class="mini-stat-lbl">Hard</div>
+                </div>
+              </div>
+              <div class="lc-status" id="lc-status">
+                <span class="chip">Data Structures</span>
+                <span class="chip">Algorithms</span>
+                <span class="chip">Problem Solving</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications & Leadership -->
+    <section id="certifications" class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">06 / Credentials &amp; Leadership</span>
+          <h2>Certifications &amp; Campus Leadership</h2>
+        </div>
+
+        <div class="exp-layout">
+          <div>
+            <h3 class="sub-heading">Verified Certifications</h3>
+            <div class="cert-stack" id="cert-list"></div>
+          </div>
+
+          <div>
+            <h3 class="sub-heading">Leadership</h3>
+            <div class="timeline" id="experience-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">07 / Connect</span>
+          <h2>Let's Build Something Meaningful</h2>
+          <p class="section-desc">
+            Open to AI/ML Engineer, GenAI, Backend, and Software Engineering opportunities — feel free to reach out via email or connect on LinkedIn and GitHub.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-cards reveal" id="contact-cards"></div>
+
+          <form class="glass-card contact-form spotlight reveal" id="contact-form">
+            <h3>Send a Quick Message</h3>
+            <label>
+              Your Name
+              <input type="text" id="sender-name" placeholder="Jane Doe" required />
+            </label>
+            <label>
+              Your Email
+              <input type="email" id="sender-email" placeholder="jane@company.com" required />
+            </label>
+            <label>
+              Message
+              <textarea id="sender-message" rows="4" placeholder="Hi Arman, I saw your AI portfolio and would love to connect..." required></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary full-width">Send Message ↗</button>
+            <p class="form-note">
+              Opens your default email client pre-addressed to my inbox.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="footer-year"></span> <span id="footer-name"></span>. Built with precision &amp; clean frontend code.</p>
+      <div class="footer-right">
+        <span class="live-clock" id="live-clock" aria-label="Current local time in Delhi"></span>
+        <a href="#home" class="back-top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Deep-Dive Modal -->
+  <div id="project-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="pm-title" hidden>
+    <div class="glass-card modal-box">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close modal">✕</button>
+      <div class="project-top">
+        <span class="project-cat" id="pm-category"></span>
+        <span class="project-metric" id="pm-metric"></span>
+      </div>
+      <h2 id="pm-title" class="modal-title"></h2>
+      <p id="pm-desc" class="modal-desc"></p>
+      <h3 class="modal-subtitle">Key Architecture &amp; Features</h3>
+      <ul id="pm-highlights" class="modal-list"></ul>
+      <div id="pm-tech" class="tag-row"></div>
+      <div id="pm-links" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- Resume Preview Modal -->
+  <div id="resume-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="rm-title" hidden>
+    <div class="glass-card modal-box modal-box-lg">
+      <div class="modal-header-row">
+        <h2 id="rm-title" class="modal-title">Resume Preview</h2>
+        <div class="modal-header-actions">
+          <a id="rm-download" class="btn btn-primary btn-sm" download>Download PDF ↓</a>
+          <a id="rm-open" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">Open Tab ↗</a>
+          <button type="button" class="modal-close-inline" data-close-modal aria-label="Close resume preview">✕</button>
+        </div>
+      </div>
+      <div class="resume-frame-wrap">
+        <iframe id="resume-iframe" title="Arman Ahmed Khan Resume" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette (Ctrl + K) -->
+  <div id="cmd-modal" class="modal-overlay cmd-overlay" role="dialog" aria-modal="true" aria-label="Quick command palette" hidden>
+    <div class="glass-card cmd-box">
+      <div class="cmd-input-wrap">
+        <span class="cmd-search-icon">⌘</span>
+        <input
+          type="text"
+          id="cmd-input"
+          placeholder="Search sections, actions, or links..."
+          autocomplete="off"
+        />
+        <kbd class="cmd-esc">ESC</kbd>
+      </div>
+      <div class="cmd-list" id="cmd-list" role="listbox"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
