@@ -1,42 +1,48 @@
-# Arman Ahmed Khan — AI & Full-Stack Portfolio
+# Arman Ahmed Khan — Portfolio
 
-Personal portfolio website built with pure **HTML, CSS, and JavaScript** — zero build step required.
+My personal portfolio website: **[arman-portfolio-website-mu.vercel.app](https://arman-portfolio-website-mu.vercel.app/)**
 
-## Quick Preview
-Double-click `index.html` (or open it with VS Code's **Live Server** extension).
+I'm a final-year B.Tech student in Computer Science and Engineering (AI) at GL Bajaj Institute of Technology and Management (AKTU), graduating in 2027. I built this site with plain HTML, CSS, and JavaScript to keep my projects, certifications, resume, and links in one place without relying on a heavy framework.
 
-## Drop-In Additions (Already Wired Up)
-- **Profile Photo:** Place your photo at `assets/profile.jpg` — it automatically replaces the glowing `AK` monogram (with automatic fallback if absent).
-- **Resume PDF:** Place your PDF at `assets/resume.pdf` and uncomment `resumeUrl: "assets/resume.pdf"` in `data.js`.
-- **Certificate PDFs:** Place `oracle-agentic-ai.pdf` and `codewithharry-python.pdf` inside `certificates/` and uncomment their `link` lines in `data.js`. *(SAP already links directly to your live Credly badge.)*
-- **Direct Contact Form (Optional):** Sign up free at [formspree.io](https://formspree.io), create a form, and paste its URL into `formspreeEndpoint` in `data.js` so messages send directly without opening an email client.
+## What's on the site
 
-## Folder Structure
+- About section with a small interactive terminal (`whoami`, `skills`, `projects`, `certs`, `contact`)
+- Education, CGPA, and coursework
+- Technical skills grouped by category
+- Projects with category filters and a detail modal for each repo
+- Live GitHub stats (repos, stars, followers, language breakdown) pulled from the GitHub API, plus a LeetCode link/stats card
+- Certifications with direct verify links (Credly for SAP, embedded PDFs for Oracle and CodeWithHarry)
+- Resume preview modal and PDF download
+- Contact form connected to Formspree, plus one-click copy for my email
+- Dark/light theme toggle, `Ctrl + K` quick jump palette, and responsive layout for mobile
+
+## Stack
+
+- HTML5, CSS3, Vanilla JavaScript
+- Formspree (contact form)
+- GitHub REST API (live repo stats)
+- Vercel (hosting)
+
+## Project structure
+
 ```text
-ai-portfolio/
-├── index.html
-├── data.js
-├── style.css
-├── script.js
-├── assets/         (drop profile.jpg and resume.pdf here)
-├── certificates/   (drop oracle-agentic-ai.pdf and codewithharry-python.pdf here)
-└── README.md
+├── index.html      # layout and sections
+├── style.css       # styling, themes, and responsive rules
+├── data.js         # bio, links, education, projects, and certs
+├── script.js       # rendering, filters, modals, terminal, and API calls
+├── vercel.json     # clean URLs and PDF headers
+├── assets/         # profile photo and resume PDF
+└── certificates/   # certificate PDFs
 ```
 
-## Publish Free on a Public Link (Vercel — Recommended)
-1. Create a **Public** repo on GitHub named `arman-portfolio` (under `Arman6394`).
-2. Run inside this folder:
-   ```powershell
-   git init
-   git add .
-   git commit -m "Initial AI portfolio"
-   git branch -M main
-   git remote add origin https://github.com/Arman6394/arman-portfolio.git
-   git push -u origin main
-   ```
-3. Go to [vercel.com](https://vercel.com), sign in with GitHub, click **Add New → Project**, select `arman-portfolio`, and click **Deploy**.
-4. You'll get a live public link in ~20 seconds that auto-updates every time you `git push`.
+## Running locally
 
-### Alternative: GitHub Pages
-Go to your repo → **Settings → Pages** → Source: `Deploy from a branch` → `main` / `(root)` → **Save**.
-Your site will be live at `https://arman6394.github.io/arman-portfolio/`.
+No build step or install is needed. Clone the repo and open `index.html` in a browser (or run it with the Live Server extension in VS Code). All content lives in `data.js`.
+
+## Links
+
+- Live site: https://arman-portfolio-website-mu.vercel.app/
+- GitHub: https://github.com/Arman6394
+- LinkedIn: https://www.linkedin.com/in/armankhan2406/
+- LeetCode: https://leetcode.com/u/ArmanKhan111104/
+- Email: pathanarman111104@gmail.com
