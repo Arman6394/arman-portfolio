@@ -38,13 +38,13 @@ const PORTFOLIO_DATA = {
     { label: "CGPA", value: "8.6 / 10" },
     { label: "AI Credential", value: "Oracle Agentic AI" },
     { label: "Cloud Backend", value: "SAP ABAP Cloud" },
-    { label: "Live Demos", value: "2 Deployed Apps" }
+    { label: "Live Demos", value: "3 Deployed Apps" }
   ],
 
   // Full custom About bio (written specifically for Arman — feel free to reuse on LinkedIn!)
   bioParagraphs: [
     "I'm Arman Ahmed Khan, a 4th-year B.Tech student specializing in Computer Science and Engineering (Artificial Intelligence) at GL Bajaj Institute of Technology and Management, affiliated with Dr. A.P.J. Abdul Kalam Technical University. I love building software where applied AI meets clean, dependable backend engineering.",
-    "Most recently, I built ClaimLens AI — a live document verification app powered by LangGraph, hybrid dense + BM25 retrieval (RRF + reranking), and verbatim quote guardrails that lets users query insurance policies and leases in English, Hinglish, or Hindi with exact PDF line highlights. I've also built an NLP-powered civic grievance redressal portal with GIS hotspot clustering, a live AI-assisted inventory tracker on Vercel, and a multi-role healthcare helpdesk portal.",
+    "Most recently, I built ClaimLens AI — a live document verification app powered by LangGraph, hybrid dense + BM25 retrieval (RRF + reranking), and verbatim quote guardrails that lets users query insurance policies and leases in English, Hinglish, or Hindi with exact PDF line highlights. I've also deployed an NLP-powered civic grievance redressal portal with GIS hotspot clustering and read-only officer preview, a live AI-assisted inventory tracker on Vercel, and a multi-role healthcare helpdesk portal.",
     "Backed by Oracle's Agentic AI and SAP's ABAP Cloud Back-End Developer certifications — plus leadership experience captaining my college cricket team in inter-college competition — I'm actively looking for AI/ML, GenAI, Backend, or Full-Stack roles where I can ship reliable systems and keep growing."
   ],
 
@@ -63,7 +63,7 @@ const PORTFOLIO_DATA = {
   stats: [
     { value: "8.6 / 10", label: "Current CGPA" },
     { value: "4", label: "Featured Projects" },
-    { value: "2", label: "Live Deployed Apps" },
+    { value: "3", label: "Live Deployed Apps" },
     { value: "3", label: "Verified Certifications" }
   ],
 
@@ -145,19 +145,20 @@ const PORTFOLIO_DATA = {
     {
       title: "Civic AI Grievance Redressal Portal",
       category: "AI / ML",
-      metric: "NLP • GIS • FastAPI",
+      metric: "NLP • GIS • Live Demo",
       description:
         "End-to-end civic governance engine featuring multinomial ML departmental triage and SLA-based priority indexing, semantic deduplication via Sentence-Transformers (all-MiniLM-L6-v2), OpenStreetMap GIS hotspot clustering, automated SOP crew dispatch, and closed-loop citizen resolution verification.",
       highlights: [
         "Multinomial ML classification for automated departmental tagging and SLA-based priority indexing.",
-        "Semantic deduplication using Sentence-Transformers (all-MiniLM-L6-v2) with cosine similarity across active tickets.",
-        "Interactive OpenStreetMap GIS hotspot clustering to visualize incident concentration.",
-        "Automated SOP crew dispatch with real-time equipment requirements for field teams.",
-        "Closed-loop citizen verification audit trail designed to prevent fake resolutions."
+        "Semantic deduplication using Sentence-Transformers (all-MiniLM-L6-v2) with cosine similarity (and SequenceMatcher fallback).",
+        "Interactive OpenStreetMap GIS hotspot clustering visualizing incident concentration across wards.",
+        "Automated SOP crew dispatch with real-time equipment requirements and closed-loop citizen verification.",
+        "Public Read-Only Officer Dashboard preview with masked citizen contact details; ticket updates are protected behind authenticated Officer login via Streamlit Secrets."
       ],
+      note: "Live on Streamlit Community Cloud — click 'View Dashboard (Read-Only)' on the Officer tab to explore analytics, charts, and the GIS map.",
       tech: ["Python", "FastAPI", "Scikit-learn", "Sentence-Transformers", "PyTorch", "Streamlit", "SQLAlchemy", "Plotly"],
       github: "https://github.com/Arman6394/civic-ai-grievance-portal",
-      demo: ""
+      demo: "https://civic-ai-grievance-app-agzdirj5pwspbrygzwe6yn.streamlit.app/"
     },
     {
       title: "SmartShelf-AI",
