@@ -183,10 +183,14 @@ function renderProjects(filter = "All") {
   projectsGrid.innerHTML = list
     .map((p) => {
       const idx = d.projects.indexOf(p);
+      const isFeatured = Boolean(p.featured && filter === "All");
       return `
-      <article class="glass-card project-card spotlight">
+      <article class="glass-card project-card spotlight ${isFeatured ? "featured" : ""}">
         <div class="project-top">
-          <span class="project-cat">${esc(p.category)}</span>
+          <div style="display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap;">
+            ${isFeatured ? '<span class="featured-badge">Flagship</span>' : ""}
+            <span class="project-cat">${esc(p.category)}</span>
+          </div>
           ${p.metric ? `<span class="project-metric">${esc(p.metric)}</span>` : ""}
         </div>
         <h3>${esc(p.title)}</h3>
@@ -574,9 +578,37 @@ projectsGrid.addEventListener("click", (e) => {
   document.getElementById("pm-metric").textContent = p.metric || "";
   document.getElementById("pm-title").textContent = p.title;
   document.getElementById("pm-desc").textContent = p.description;
+
+  const benchEl = document.getElementById("pm-benchmarks");
+  if (Array.isArray(p.benchmarks) && p.benchmarks.length) {
+    benchEl.hidden = false;
+    benchEl.innerHTML = p.benchmarks
+      .map(
+        (b) => `
+        <div class="pm-bench-card">
+          <div class="pm-bench-val">${esc(b.value)}</div>
+          <div class="pm-bench-lbl">${esc(b.label)}</div>
+        </div>`
+      )
+      .join("");
+  } else {
+    benchEl.hidden = true;
+    benchEl.innerHTML = "";
+  }
+
   document.getElementById("pm-highlights").innerHTML = (p.highlights || [p.description])
     .map((h) => `<li>${esc(h)}</li>`)
     .join("");
+
+  const noteEl = document.getElementById("pm-note");
+  if (p.note) {
+    noteEl.hidden = false;
+    noteEl.textContent = p.note;
+  } else {
+    noteEl.hidden = true;
+    noteEl.textContent = "";
+  }
+
   document.getElementById("pm-tech").innerHTML = p.tech
     .map((t) => `<span class="tag">${esc(t)}</span>`)
     .join("");
@@ -643,7 +675,13 @@ const paletteActions = [
   { label: "Open GitHub Profile", cat: "Link", run: () => window.open(d.socials.github, "_blank", "noopener") },
   { label: "Open LinkedIn Profile", cat: "Link", run: () => window.open(d.socials.linkedin, "_blank", "noopener") },
   { label: "Open LeetCode Profile", cat: "Link", run: () => window.open(d.socials.leetcode, "_blank", "noopener") },
-  { label: "Open SmartShelf-AI Live Demo", cat: "Link", run: () => window.open("https://smart-shelf-ai-pi.vercel.app", "_blank", "noopener") }
+  ...d.projects
+    .filter((p) => p.demo)
+    .map((p) => ({
+      label: `Open ${p.title} Live Demo`,
+      cat: "Live Demo",
+      run: () => window.open(p.demo, "_blank", "noopener")
+    }))
 ];
 
 let selectedCmd = 0;
@@ -776,6 +814,7 @@ const LANG_COLORS = {
   "C++": "#f34b7d",
   C: "#555555",
   "Jupyter Notebook": "#DA5B0B",
+  Dockerfile: "#384d54",
   Batchfile: "#C1F12E"
 };
 

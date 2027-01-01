@@ -24,28 +24,28 @@ const PORTFOLIO_DATA = {
   // Rotating titles in the Hero section
   roles: [
     "4th-Year B.Tech CSE (AI) Student",
-    "AI & Machine Learning Builder",
+    "Agentic AI & Hybrid RAG Builder",
     "Full-Stack & FastAPI Developer",
     "Oracle Certified Agentic AI Associate"
   ],
 
   // Short 1–2 line summary right under the Hero title
   tagline:
-    "Final-year Computer Science (AI) undergraduate building end-to-end intelligent systems — from NLP triage engines and semantic deduplication to role-based full-stack web apps.",
+    "Final-year Computer Science (AI) undergraduate building grounded AI systems — from LangGraph hybrid-RAG document verification and NLP triage engines to live full-stack web apps.",
 
   // Mini badges shown inside the right-side hero card
   heroHighlights: [
     { label: "CGPA", value: "8.6 / 10" },
     { label: "AI Credential", value: "Oracle Agentic AI" },
     { label: "Cloud Backend", value: "SAP ABAP Cloud" },
-    { label: "Based In", value: "Delhi, India" }
+    { label: "Live Demos", value: "2 Deployed Apps" }
   ],
 
   // Full custom About bio (written specifically for Arman — feel free to reuse on LinkedIn!)
   bioParagraphs: [
-    "I'm Arman Ahmed Khan, a 4th-year B.Tech student specializing in Computer Science and Engineering (Artificial Intelligence) at GL Bajaj Institute of Technology and Management, affiliated with Dr. A.P.J. Abdul Kalam Technical University. I love building software where machine learning meets clean, dependable backend engineering.",
-    "Across my projects, I've designed an NLP-powered civic grievance redressal platform with semantic deduplication and GIS hotspot clustering, shipped a live AI-assisted inventory management system on Vercel, and built a multi-role healthcare helpdesk portal with smart ticket routing. Backed by Oracle's Agentic AI and SAP's ABAP Cloud Back-End Developer certifications, I focus on turning ideas into practical systems that solve real problems.",
-    "Beyond code, I captained my college cricket team in inter-college competition — an experience that sharpened my composure, strategic thinking, and ability to lead teams under pressure. I'm actively looking for AI/ML, Backend, or Full-Stack roles where I can contribute immediately and keep growing as an engineer."
+    "I'm Arman Ahmed Khan, a 4th-year B.Tech student specializing in Computer Science and Engineering (Artificial Intelligence) at GL Bajaj Institute of Technology and Management, affiliated with Dr. A.P.J. Abdul Kalam Technical University. I love building software where applied AI meets clean, dependable backend engineering.",
+    "Most recently, I built ClaimLens AI — a live document verification app powered by LangGraph, hybrid dense + BM25 retrieval (RRF + reranking), and verbatim quote guardrails that lets users query insurance policies and leases in English, Hinglish, or Hindi with exact PDF line highlights. I've also built an NLP-powered civic grievance redressal portal with GIS hotspot clustering, a live AI-assisted inventory tracker on Vercel, and a multi-role healthcare helpdesk portal.",
+    "Backed by Oracle's Agentic AI and SAP's ABAP Cloud Back-End Developer certifications — plus leadership experience captaining my college cricket team in inter-college competition — I'm actively looking for AI/ML, GenAI, Backend, or Full-Stack roles where I can ship reliable systems and keep growing."
   ],
 
   // 2. Contact & Social Links (phone intentionally kept hidden for privacy)
@@ -62,9 +62,9 @@ const PORTFOLIO_DATA = {
   // 3. Quick Stats Bar
   stats: [
     { value: "8.6 / 10", label: "Current CGPA" },
-    { value: "3", label: "Featured Projects" },
-    { value: "3", label: "Verified Certifications" },
-    { value: "2027", label: "Expected Graduation" }
+    { value: "4", label: "Featured Projects" },
+    { value: "2", label: "Live Deployed Apps" },
+    { value: "3", label: "Verified Certifications" }
   ],
 
   // 4. Education & Coursework
@@ -99,24 +99,49 @@ const PORTFOLIO_DATA = {
   skills: [
     {
       category: "Languages",
-      items: ["Python", "Java", "SQL", "JavaScript", "HTML / CSS", "ABAP (Cloud)"]
+      items: ["Python", "TypeScript", "Java", "SQL", "JavaScript", "HTML / CSS", "ABAP (Cloud)"]
     },
     {
-      category: "AI & Machine Learning",
-      items: ["Scikit-learn", "PyTorch", "Sentence-Transformers", "NLP", "Agentic AI", "NumPy"]
+      category: "AI, RAG & ML",
+      items: ["LangGraph", "LangChain", "Hybrid RAG (BM25 + RRF)", "Sentence-Transformers", "PyTorch", "Scikit-learn", "NLP", "Agentic AI"]
     },
     {
-      category: "Backend & Databases",
-      items: ["FastAPI", "Uvicorn", "SQLAlchemy", "JSP / Servlets", "MySQL", "SQLite"]
+      category: "Backend, Data & Infra",
+      items: ["FastAPI", "Pydantic", "PyMuPDF", "SQLAlchemy", "Docker", "JSP / Servlets", "MySQL", "SQLite"]
     },
     {
       category: "Frontend & Tools",
-      items: ["React", "Vite", "Streamlit", "Plotly", "OpenStreetMap", "Git & GitHub"]
+      items: ["React 19", "Vite", "Tailwind CSS", "Recharts", "Streamlit", "Plotly", "OpenStreetMap", "Git & GitHub"]
     }
   ],
 
   // 6. Featured Projects (verified directly from your public GitHub repositories)
   projects: [
+    {
+      title: "ClaimLens AI",
+      featured: true,
+      category: "Agentic AI / RAG",
+      metric: "100% Hit@1 • Live Demo",
+      description:
+        "Multilingual document verification web app for insurance policies, leases, and contracts. Ask questions in English, Hinglish, or Hindi and get grounded verdicts tied to exact highlighted lines inside the PDF — plus Policy X-Ray, side-by-side 2-doc comparison, a claim payout simulator, and a built-in RAG Eval Lab.",
+      highlights: [
+        "LangGraph StateGraph verification pipeline handling query normalization (English, Hinglish & Hindi), hybrid retrieval, evidence grading, one-time query rewrite retry, and verbatim quote checks.",
+        "Hybrid retrieval engine merging dense vectors (TF-IDF/LSA default, optional all-MiniLM-L6-v2) with BM25Okapi keyword search via Reciprocal Rank Fusion (RRF) and a multi-signal reranker.",
+        "PyMuPDF bounding-box extraction linking every citation directly to highlighted sentences on rendered PDF pages — plus abstention guardrails to refuse unsupported answers.",
+        "Includes Policy X-Ray, 11-term side-by-side document comparison, rule-based Claim Payout Simulator, appeal email/checklist drafts, and PDF summary exports.",
+        "Runs offline out of the box via extractive verification or connects optionally to Gemini, OpenAI, Groq, or local Ollama; packaged with Docker & docker-compose."
+      ],
+      benchmarks: [
+        { label: "Hit@1 (Hybrid RRF)", value: "100%" },
+        { label: "MRR", value: "1.00" },
+        { label: "Quote Verified", value: "100%" },
+        { label: "Verdict Acc.", value: "88–90%" }
+      ],
+      note: "Live demo runs on Render's free tier — first load after idle may take ~30 seconds.",
+      tech: ["Python", "FastAPI", "LangGraph", "LangChain", "PyMuPDF", "BM25", "React 19", "TypeScript", "Tailwind CSS", "Docker"],
+      github: "https://github.com/Arman6394/ClaimLens-AI",
+      demo: "https://claimlens-ai-c1qa.onrender.com"
+    },
     {
       title: "Civic AI Grievance Redressal Portal",
       category: "AI / ML",
