@@ -1,6 +1,6 @@
 # Arman Ahmed Khan — Portfolio
 
-My personal portfolio website: **[arman-portfolio-website-mu.vercel.app](https://arman-portfolio-website-mu.vercel.app/)**
+My personal portfolio website: **[arman-portfolio-cyan.vercel.app](https://arman-portfolio-cyan.vercel.app/)**
 
 I'm a final-year B.Tech student in Computer Science and Engineering (AI) at GL Bajaj Institute of Technology and Management (AKTU), graduating in 2027. I built this site with plain HTML, CSS, and JavaScript to keep my projects, certifications, resume, and links in one place without relying on a heavy framework.
 
@@ -41,7 +41,7 @@ No build step or install is needed. Clone the repo and open `index.html` in a br
 
 ## Links
 
-- Live site: https://arman-portfolio-website-mu.vercel.app/
+- Live site: https://arman-portfolio-cyan.vercel.app/
 - GitHub: https://github.com/Arman6394
 - LinkedIn: https://www.linkedin.com/in/armankhan2406/
 - LeetCode: https://leetcode.com/u/ArmanKhan111104/
